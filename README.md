@@ -21,7 +21,6 @@ Forms are denoted as letters, A is basically fallback so character root folder, 
 
 That's literally it. No extra api calls except generating the base response, no lag or bugs, just instant sprites.
 
-Below is the link to my chat completion preset:
-https://drive.google.com/drive/folders/12PKmpHMBlhv4zWRBtAY0bYV_uIdcSzAp?usp=sharing
+Works well with my [Chat Completion Preset](https://drive.google.com/file/d/1TRD9jCJdvN0DphOaboxBq6a_EIEYPpTz/view?usp=sharing)
 
 Goes best with its sibling extension, [Sillytavern-Per-Character-BG](https://github.com/sr33sha/Sillytavern-Per-Character-BG)
