@@ -9,6 +9,8 @@ Basically, what the chat completion preset does is fetch available sprites from 
 
 Forms are denoted as letters, A is basically fallback so character root folder, whereas B,C and D are subfolder names
 
+**Sprite Darkness:** a slider in the helper's settings that darkens all sprites (0 to 100%). It lowers brightness, not opacity, so white sprites stop fighting with the text on top of them.
+
 # Guide:
 
 1. Sprites folder has sprites_default.js which is the default Sillytavern copy and the new sprites.js, which is what you'll append with the default located in src/endpoints. Don't forget to keep a backup of the original sprites.js
