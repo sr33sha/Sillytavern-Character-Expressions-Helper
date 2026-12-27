@@ -21,7 +21,17 @@ function getSettings() {
     const s = extensionSettings[MODULE_NAME];
     s.enabled ??= true;
     s.perCharForms ??= {};
+    s.darkness ??= 0;
     return s;
+}
+
+// The class is only there above 0%, so at 0% no sprite style is touched.
+function applyDarkness() {
+    const { darkness } = getSettings();
+    document.body.style.setProperty('--expressions-helper-brightness', String(1 - darkness / 100));
+    document.body.classList.toggle('expressions-helper-darkened', darkness > 0);
+    const label = document.getElementById('expressions_helper_darkness_value');
+    if (label) label.textContent = String(darkness);
 }
 
 function getCharAvatar() {
@@ -389,9 +399,17 @@ async function onMessageReceived() {
     const s = getSettings();
     const enabledEl = document.getElementById('expressions_helper_enabled');
     if (enabledEl) enabledEl.checked = s.enabled;
+    const darknessEl = document.getElementById('expressions_helper_darkness');
+    if (darknessEl) darknessEl.value = s.darkness;
+    applyDarkness();
     // Form B/C/D inputs are populated per-character when each chat opens (updateFormInputs in onChatChanged)
 
     $(document)
+        .on('input', '#expressions_helper_darkness', function () {
+            getSettings().darkness = Number($(this).val());
+            applyDarkness();
+            SillyTavern.getContext().saveSettingsDebounced();
+        })
         .on('change', '#expressions_helper_enabled', function () {
             const { setExtensionPrompt, saveSettingsDebounced: save } = SillyTavern.getContext();
             const st = getSettings();
