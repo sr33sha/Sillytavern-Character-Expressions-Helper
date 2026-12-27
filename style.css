@@ -3,3 +3,9 @@
     flex-direction: column;
     gap: 4px;
 }
+
+/* Sprite Darkness: lowers brightness only, so transparent areas stay transparent. */
+body.expressions-helper-darkened #expression-wrapper img,
+body.expressions-helper-darkened #visual-novel-wrapper img {
+    filter: brightness(var(--expressions-helper-brightness));
+}
